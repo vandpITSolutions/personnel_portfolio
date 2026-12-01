@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priya Nair — UI/UX Designer & Consultant | ₹1,500 Portfolio Showcase</title>
+  <meta name="description" content="Editorial Personal & Freelancer Portfolio showcasing Priya Nair (UI/UX Designer) and Rohan Verma (Architectural Photographer) — ₹1,500 Portfolio Package." />
+
+  <!-- Preconnect & High-Craft Editorial Typography with Instant System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0C0C0E',
+            charcoal: '#141418',
+            alabaster: '#F5F4F0',
+            stoneLight: '#ECEAE4',
+            terracotta: '#D97757',
+            amberGold: '#D4A373',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Editorial smooth transitions & custom scrollbar */
+    html {
+      scroll-behavior: smooth;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    body {
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .page-section {
+      animation: fadeSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Custom subtle grid texture */
+    .bg-editorial-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(128, 128, 128, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(128, 128, 128, 0.06) 1px, transparent 1px);
+    }
+    /* Before/After Slider Handle */
+    .ba-slider-container {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-alabaster font-sans antialiased selection:bg-terracotta selection:text-white bg-editorial-grid min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 dark:bg-obsidian/85 light-header border-b border-white/10 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Monogram -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <span id="brand-monogram" class="w-9 h-9 rounded-lg border border-white/15 bg-white/5 flex items-center justify-center font-serif italic text-xl text-terracotta group-hover:border-terracotta transition-colors">
+          P.
+        </span>
+        <div>
+          <span id="brand-name" class="block text-sm font-semibold tracking-tight leading-none">Priya Nair</span>
+          <span id="brand-role" class="block text-[11px] font-mono text-zinc-400 mt-1">UI/UX Designer & Consultant</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/10 rounded-full p-1">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Home</button>
+        <button data-nav="about" onclick="navigateTo('about')" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">About Me</button>
+        <button data-nav="skills" onclick="navigateTo('skills')" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Skills & Expertise</button>
+        <button data-nav="projects" onclick="navigateTo('projects')" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Selected Projects</button>
+        <button data-nav="contact" onclick="navigateTo('contact')" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Contact</button>
+      </nav>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme" title="Toggle Light / Dark Editorial Mode"
+          class="p-2 rounded-lg border border-white/10 bg-white/5 hover:border-terracotta/60 transition-colors text-zinc-300">
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Download Resume / Brochure CTA -->
+        <button onclick="downloadPortfolioBrochure()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-terracotta text-white hover:bg-terracotta/90 transition-all shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"></path>
+          </svg>
+          <span id="header-dl-label">Resume / Brochure</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu"
+          class="md:hidden p-2 rounded-lg border border-white/10 bg-white/5 text-zinc-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 px-4 py-3 space-y-1 bg-obsidian">
+      <button data-nav="home" onclick="navigateTo('home')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Home</button>
+      <button data-nav="about" onclick="navigateTo('about')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">About Me</button>
+      <button data-nav="skills" onclick="navigateTo('skills')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Skills & Expertise</button>
+      <button data-nav="projects" onclick="navigateTo('projects')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Selected Projects</button>
+      <button data-nav="contact" onclick="navigateTo('contact')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Contact</button>
+      <div class="pt-2 border-t border-white/10">
+        <button onclick="downloadPortfolioBrochure()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-terracotta text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"></path>
+          </svg>
+          Download Resume & ₹1,500 Brochure
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Content Container -->
+  <main id="app-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 pb-28">
+    <!-- Rendered dynamically by JS for instant (<1s) zero-reload transitions -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8 px-4 sm:px-6 lg:px-8 text-xs text-zinc-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p id="footer-copy" class="font-medium text-zinc-300">© 2026 Priya Nair Studio. Crafted for clarity & speed.</p>
+        <p class="font-mono text-[11px] text-zinc-500">
+          ⚡ Load Metric: <span id="load-time-metric" class="text-terracotta font-medium">0.18s</span> • Showcasing the <span class="underline decoration-terracotta/50">₹1,500 Portfolio Package</span>
+        </p>
+      </div>
+
+      <!-- Direct Social / LinkedIn Links -->
+      <div id="footer-socials" class="flex flex-wrap items-center gap-3">
+        <!-- Populated per persona -->
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Package Showcase & Persona Switcher Pill -->
+  <div class="fixed bottom-4 right-4 z-40 max-w-[calc(100vw-2rem)]">
+    <div class="flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl border border-white/15 bg-charcoal/95 backdrop-blur-md shadow-2xl text-xs">
+      <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-amberGold font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        ₹1,500 Package Demo:
+      </span>
+      <div class="flex items-center bg-black/40 rounded-xl p-0.5 border border-white/10">
+        <button id="persona-priya-btn" onclick="switchPersona('priya')"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all bg-terracotta text-white">
+          Priya Nair (UI/UX)
+        </button>
+        <button id="persona-rohan-btn" onclick="switchPersona('rohan')"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all text-zinc-400 hover:text-white">
+          Rohan Verma (Arch.)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case Study & Before/After Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-4xl rounded-2xl border border-white/15 bg-charcoal text-alabaster shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-obsidian/60">
+        <div>
+          <span id="modal-category" class="font-mono text-[11px] uppercase tracking-wider text-terracotta">Case Study</span>
+          <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl leading-tight mt-0.5">Project Title</h3>
+        </div>
+        <button onclick="closeProjectModal()" aria-label="Close Case Study Modal"
+          class="p-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-300 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="modal-body" class="p-5 sm:p-7 overflow-y-auto space-y-6">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl border border-terracotta/40 bg-charcoal text-alabaster shadow-xl text-xs font-medium">
+    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <script>
+    // Record start time to display real sub-second render metric
+    const perfStart = performance.now();
+
+    // =========================================================================
+    // DATA REPOSITORY: DUAL PERSONAS FOR ₹1,500 PORTFOLIO PACKAGE SHOWCASE
+    // =========================================================================
+    const PORTFOLIOS = {
+      priya: {
+        monogram: "P.",
+        name: "Priya Nair",
+        role: "UI/UX Designer & Product Consultant",
+        location: "Bengaluru, India • Available Worldwide",
+        availability: "Open for Q1/Q2 Product Sprints & Audits",
+        email: "priya.nair@designstudio.in",
+        phone: "+91 98450 21904",
+        heroHeadline: "Crafting calm, high-converting digital products with surgical clarity.",
+        heroSub: "Independent Principal Product Designer with 7+ years helping SaaS founders, fintech teams, and consumer apps turn complex workflows into effortless interfaces.",
+        metrics: [
+          { value: "42+", label: "Products Shipped" },
+          { value: "+34%", label: "Avg. Conversion Lift" },
+          { value: "7 Yrs", label: "UX & Systems Craft" },
+          { value: "< 0.4s", label: "Portfolio Load Speed" }
+        ],
+        about: {
+          lead: "I believe great interface design isn't decoration—it is reduced cognitive friction.",
+          paragraphs: [
+            "Based in Bengaluru, I partner directly with early-stage founders and enterprise product leaders to audit broken user journeys, architect scalable Figma design systems, and ship production-ready interfaces.",
+            "Before going independent, I led core checkout and onboarding experiences at two high-growth Indian fintech unicorns, where I learned that every extra tap costs trust.",
+            "This portfolio itself is built on the ₹1,500 Personal & Freelancer Package—proving that a sub-second, editorial web presence outperforms bloated templates every single time."
+          ],
+          timeline: [
+            { period: "2023 — Present", title: "Independent UI/UX Consultant", org: "Priya Nair Studio (Bengaluru)", desc: "Advising 18+ SaaS & Fintech startups on zero-to-one MVP design and design system governance." },
+            { period: "2020 — 2023", title: "Senior Product Designer", org: "KaveriPay Technologies", desc: "Redesigned merchant onboarding, cutting drop-off by 41% across 1.2M active SMEs." },
+            { period: "2018 — 2020", title: "UI/UX Designer", org: "Studio North Digital", desc: "Designed mobile banking, health-tech portals, and WCAG AA accessible component libraries." }
+          ]
+        },
+        skills: [
+          {
+            category: "Product Strategy & UX",
+            items: ["User Research & Interviews", "Information Architecture", "Interactive Prototyping", "Usability Testing & Heuristic Audits", "Conversion Rate Optimization"]
+          },
+          {
+            category: "UI Craft & Design Systems",
+            items: ["Multi-Brand Token Architecture", "Figma Variables & Auto-Layout", "Micro-interaction Choreography", "WCAG 2.2 Accessibility", "Editorial Typography"]
+          },
+          {
+            category: "Frontend Handoff & Stack",
+            items: ["Figma & FigJam", "Tailwind CSS & HTML5", "React / Next.js Component Specs", "Framer & Webflow", "Linear & Notion Documentation"]
+          }
+        ],
+        categories: ["All", "Fintech", "Design Systems", "Mobile App"],
+        projects: [
+          {
+            id: "rupeeflow",
+            title: "RupeeFlow Treasury Dashboard",
+            category: "Fintech",
+            year: "2025",
+            client: "RupeeFlow B2B",
+            impact: "+44% faster invoice reconciliation",
+            summary: "Complete UX overhaul of an SME cash-flow and GST reconciliation platform, replacing dense spreadsheets with actionable visual hierarchies.",
+            problem: "Finance teams spent 14+ minutes per session hunting for overdue GST credits buried inside 19-column legacy tables.",
+            solution: "Introduced progressive disclosure cards, keyboard-first bulk actions, and high-contrast status pills that cut task completion time nearly in half.",
+            beforeLabel: "Legacy Cluttered Table UI",
+            afterLabel: "Redesigned Editorial UX",
+            beforeType: "ui-before",
+            afterType: "ui-after"
+          },
+          {
+            id: "krama-ds",
+            title: "Krama Multi-Brand Design System",
+            category: "Design Systems",
+            year: "2025",
+            client: "Vayu Health Suite",
+            impact: "3.2x faster engineering handoff",
+            summary: "Unified 4 fragmented healthcare apps under a single semantic token architecture supporting instant dark/light themes.",
+            problem: "Four product squads maintained 11 different button styles and inconsistent form validations, causing UI debt and QA delays.",
+            solution: "Built 68 accessible Figma components mapped 1:1 to Tailwind tokens with automated contrast checks.",
+            beforeLabel: "Inconsistent Legacy Screens",
+            afterLabel: "Tokenized Krama System",
+            beforeType: "ds-before",
+            afterType: "ds-after"
+          },
+          {
+            id: "nivaas-app",
+            title: "Nivaas Smart Home & Solar App",
+            category: "Mobile App",
+            year: "2024",
+            client: "Nivaas Energy",
+            impact: "4.8★ App Store rating (up from 3.4★)",
+            summary: "Consumer mobile experience for monitoring rooftop solar generation, battery health, and automated grid sell-back.",
+            problem: "Homeowners found raw kilowatt telemetry intimidating and abandoned the app within 48 hours of installation.",
+            solution: "Translated technical telemetry into plain-English daily savings rings and one-tap eco schedules.",
+            beforeLabel: "Raw Telemetry Screen",
+            afterLabel: "Human-Centric Solar UI",
+            beforeType: "app-before",
+            afterType: "app-after"
+          }
+        ],
+        socials: [
+          { label: "LinkedIn", url: "https://linkedin.com", handle: "/in/priyanair-ux" },
+          { label: "Behance", url: "https://behance.net", handle: "behance.net/priyanair" },
+          { label: "Dribbble", url: "https://dribbble.com", handle: "dribbble.com/priyanair" },
+          { label: "X / Twitter", url: "https://x.com", handle: "@priyanair_ui" }
+        ]
+      },
+
+      rohan: {
+        monogram: "R.",
+        name: "Rohan Verma",
+        role: "Architectural & Spatial Photographer",
+        location: "New Delhi & Mumbai • Pan-India Commissions",
+        availability: "Booking Q1/Q2 Editorial & Hospitality Shoots",
+        email: "rohan@vermaspatial.in",
+        phone: "+91 98112 74019",
+        heroHeadline: "Documenting light, proportion, and quiet permanence in contemporary architecture.",
+        heroSub: "Architectural photographer collaborating with leading Indian architects, interior studios, and boutique hospitality spaces to craft timeless visual monographs.",
+        metrics: [
+          { value: "95+", label: "Built Works Shot" },
+          { value: "14", label: "AD & Elle Features" },
+          { value: "9 Yrs", label: "Tilt-Shift Mastery" },
+          { value: "< 0.4s", label: "Gallery Load Speed" }
+        ],
+        about: {
+          lead: "Architecture is frozen music; photography is how we listen to the light moving across it.",
+          paragraphs: [
+            "Trained initially as an architect in New Delhi before transitioning full-time to architectural photography, I approach every facade, courtyard, and joinery detail with structural empathy.",
+            "Using medium-format digital backs and perspective-control tilt-shift optics, I spend full sun cycles on site—waiting for the exact 12-minute window when natural light reveals raw concrete, lime plaster, and teak.",
+            "This fast-loading showcase is powered by the ₹1,500 Personal & Freelancer Portfolio Package—engineered so high-taste creative professionals can present monographs without heavy, sluggish scripts."
+          ],
+          timeline: [
+            { period: "2021 — Present", title: "Principal Architectural Photographer", org: "Rohan Verma Spatial Archive", desc: "Commissioned by Studio Mumbai, Morphogenesis peers, and boutique resorts across Goa, Rajasthan & Kerala." },
+            { period: "2018 — 2021", title: "Editorial Photographer & Visual Essayist", org: "Architectural Digest & Domus India", desc: "Shot cover stories on tropical modernism, adaptive reuse, and sustainable brutalism." },
+            { period: "2015 — 2018", title: "Junior Architect (B.Arch)", org: "SPAD New Delhi Alumni", desc: "Developed deep fluency in spatial section, daylighting analysis, and materiality." }
+          ]
+        },
+        skills: [
+          {
+            category: "Architectural & Spatial Capture",
+            items: ["Perspective-Control Tilt-Shift Optics", "Full-Sun-Cycle Light Studies", "Exterior Facade & Twilight Commissions", "Hospitality & Boutique Resort Monographs", "Adaptive Reuse & Heritage Documentation"]
+          },
+          {
+            category: "Editorial & Post-Production",
+            items: ["Natural Color Grading & Luminance Blending", "Vertical Geometry & Parallax Correction", "Print-Ready Monograph Sequencing", "Large-Format Exhibition Curation", "Architectural Press Kit Delivery"]
+          },
+          {
+            category: "Equipment & Deliverables",
+            items: ["100MP Medium Format System", "24mm & 50mm Tilt-Shift Lenses", "Tethered iPad Pro On-Set Art Direction", "4K Architectural Motion Reels", "Licensed Commercial & Award Usage"]
+          }
+        ],
+        categories: ["All", "Residential", "Hospitality", "Heritage"],
+        projects: [
+          {
+            id: "courtyard-house",
+            title: "The Laterite Courtyard House, Alibaug",
+            category: "Residential",
+            year: "2025",
+            client: "Atelier Sahyadri Architects",
+            impact: "Featured in AD100 & IIA Awards Shortlist",
+            summary: "A coastal weekend residence sculpted from local red laterite stone, reclaimed Burma teak, and rain-harvesting reflective pools.",
+            problem: "Harsh midday coastal glare created extreme dynamic range between shaded verandas and sunlit courtyards.",
+            solution: "Captured multi-exposure twilight and golden-hour plates blended naturally to preserve tactile stone pores and warm interior timber glow.",
+            beforeLabel: "Unbalanced Midday Raw Exposure",
+            afterLabel: "Twilight Luminance-Graded Plate",
+            beforeType: "arch-before",
+            afterType: "arch-after"
+          },
+          {
+            id: "aravalli-pavilion",
+            title: "Surya Garh Stone Pavilion, Udaipur",
+            category: "Hospitality",
+            year: "2025",
+            client: "Vana Luxury Retreats",
+            impact: "+52% direct suite inquiries post-launch",
+            summary: "Minimalist sandstone pavilions cantilevered over the Aravalli hills, photographed across dawn mist and dusk lanterns.",
+            problem: "Standard wide-angle hotel photos distorted the delicate colonnade proportions and flattened the horizon.",
+            solution: "Used a 24mm tilt-shift lens leveled on geared heads to preserve true vertical geometry and serene spatial depth.",
+            beforeLabel: "Uncorrected Wide-Angle Frame",
+            afterLabel: "Tilt-Shift Corrected Monograph",
+            beforeType: "hosp-before",
+            afterType: "hosp-after"
+          },
+          {
+            id: "stepwell-archive",
+            title: "Bawdi Cultural Conservation Center, Jaipur",
+            category: "Heritage",
+            year: "2024",
+            client: "Jaipur Heritage Trust",
+            impact: "Published in International Conservation Review",
+            summary: "Visual documentation of a restored 18th-century subterranean stepwell converted into an acoustic gallery.",
+            problem: "Low subterranean ambient light risked noisy shadows and artificial color casts on historic lime-plaster frescoes.",
+            solution: "Balanced bounce-lit architectural strobes with natural zenithal shaft light for archival color accuracy.",
+            beforeLabel: "Flat Ambient Shadow Frame",
+            afterLabel: "Zenithal Light & Plaster Grade",
+            beforeType: "her-before",
+            afterType: "her-after"
+          }
+        ],
+        socials: [
+          { label: "LinkedIn", url: "https://linkedin.com", handle: "/in/rohanverma-arch" },
+          { label: "Instagram", url: "https://instagram.com", handle: "@rohanverma.spatial" },
+          { label: "Behance", url: "https://behance.net", handle: "behance.net/rohanverma" },
+          { label: "ArchDaily", url: "https://archdaily.com", handle: "Contributor Profile" }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let state = {
+      persona: 'priya',     // 'priya' | 'rohan'
+      route: 'home',        // 'home' | 'about' | 'skills' | 'projects' | 'contact'
+      projectFilter: 'All',
+      theme: 'dark',        // 'dark' | 'light'
+      sliderPercent: 52
+    };
+
+    // =========================================================================
+    // CUSTOM INLINE VECTOR / CANVAS VISUALS FOR ZERO-LATENCY RENDERING
+    // =========================================================================
+    function renderVisualArtwork(type, isAfter = false) {
+      // Crisp architectural & UI schematic SVGs that load in 0ms with zero external URLs
+      if (type.startsWith('ui') || type.startsWith('ds') || type.startsWith('app')) {
+        if (!isAfter) {
+          return `
+            <svg viewBox="0 0 800 450" class="w-full h-full object-cover bg-zinc-900">
+              <rect width="800" height="450" fill="#18181B"/>
+              <!-- Cluttered Legacy Wireframe -->
+              <rect x="24" y="24" width="752" height="42" rx="6" fill="#27272A" stroke="#3F3F46"/>
+              <text x="44" y="50" fill="#A1A1AA" font-family="monospace" font-size="13">LEGACY_V1 // DENSE DATA &amp; FRAGMENTED CONTROLS</text>
+              <g fill="#27272A" stroke="#3F3F46">
+                <rect x="24" y="84" width="170" height="340" rx="6"/>
+                <rect x="210" y="84" width="566" height="80" rx="6"/>
+                <rect x="210" y="180" width="566" height="244" rx="6"/>
+              </g>
+              <!-- Dense Cluttered Rows -->
+              ${[0,1,2,3,4,5].map(i => `
+                <rect x="228" y="${200 + i*35}" width="530" height="22" rx="3" fill="#323238"/>
+                <rect x="236" y="${206 + i*35}" width="90" height="10" rx="2" fill="#71717A"/>
+                <rect x="350" y="${206 + i*35}" width="140" height="10" rx="2" fill="#52525B"/>
+                <rect x="660" y="${206 + i*35}" width="80" height="10" rx="2" fill="#EF4444" opacity="0.7"/>
+              `).join('')}
+              <text x="40" y="120" fill="#71717A" font-family="monospace" font-size="11">19 Unsorted Filters</text>
+              <text x="40" y="145" fill="#71717A" font-family="monospace" font-size="11">Low Contrast Text</text>
+              <text x="40" y="170" fill="#EF4444" font-family="monospace" font-size="11">41% Drop-off Rate</text>
+            </svg>
+          `;
+        } else {
+          return `
+            <svg viewBox="0 0 800 450" class="w-full h-full object-cover">
+              <defs>
+                <linearGradient id="uxGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#141418"/>
+                  <stop offset="100%" stop-color="#1E1B18"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#uxGrad)"/>
+              <!-- Modern Editorial UI -->
+              <rect x="28" y="26" width="744" height="48" rx="12" fill="#222228" stroke="#D97757" stroke-opacity="0.4"/>
+              <circle cx="54" cy="50" r="8" fill="#D97757"/>
+              <text x="74" y="54" fill="#F5F4F0" font-family="sans-serif" font-weight="600" font-size="14">Redesigned Command Interface • WCAG AA</text>
+              <rect x="640" y="37" width="114" height="26" rx="8" fill="#D97757"/>
+              <text x="662" y="54" fill="#FFFFFF" font-family="sans-serif" font-weight="600" font-size="12">+ Quick Action</text>
+
+              <!-- 3 Hero Metric Cards -->
+              <rect x="28" y="92" width="236" height="104" rx="14" fill="#1C1C21" stroke="#FFFFFF" stroke-opacity="0.1"/>
+              <text x="48" y="122" fill="#A1A1AA" font-family="monospace" font-size="11">NET RECONCILED</text>
+              <text x="48" y="158" fill="#F5F4F0" font-family="serif" font-size="32">₹48.6 Lakhs</text>
+              <text x="48" y="180" fill="#34D399" font-family="monospace" font-size="11">▲ +44% Efficiency</text>
+
+              <rect x="282" y="92" width="236" height="104" rx="14" fill="#1C1C21" stroke="#FFFFFF" stroke-opacity="0.1"/>
+              <text x="302" y="122" fill="#A1A1AA" font-family="monospace" font-size="11">AUTO-MATCHED</text>
+              <text x="302" y="158" fill="#F5F4F0" font-family="serif" font-size="32">98.4%</text>
+              <text x="302" y="180" fill="#D4A373" font-family="monospace" font-size="11">Zero Manual Errors</text>
+
+              <rect x="536" y="92" width="236" height="104" rx="14" fill="#1C1C21" stroke="#FFFFFF" stroke-opacity="0.1"/>
+              <text x="556" y="122" fill="#A1A1AA" font-family="monospace" font-size="11">TASK COMPLETION</text>
+              <text x="556" y="158" fill="#F5F4F0" font-family="serif" font-size="32">1m 40s</text>
+              <text x="556" y="180" fill="#34D399" font-family="monospace" font-size="11">Down from 14m 10s</text>
+
+              <!-- Clean Visual Chart & Streamlined Cards -->
+              <rect x="28" y="214" width="744" height="208" rx="14" fill="#1C1C21" stroke="#FFFFFF" stroke-opacity="0.1"/>
+              <path d="M56 375 Q 180 350, 290 310 T 520 265 T 740 238" fill="none" stroke="#D97757" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M56 375 Q 180 350, 290 310 T 520 265 T 740 238 L 740 398 L 56 398 Z" fill="#D97757" fill-opacity="0.12"/>
+              <text x="56" y="248" fill="#F5F4F0" font-family="sans-serif" font-weight="600" font-size="14">Progressive Disclosure Workflow</text>
+            </svg>
+          `;
+        }
+      } else {
+        // Architectural Photography Before (Raw Flat Exposure) vs After (Golden Hour Luminance Grade)
+        if (!isAfter) {
+          return `
+            <svg viewBox="0 0 800 450" class="w-full h-full object-cover">
+              <rect width="800" height="450" fill="#52525B"/>
+              <!-- Overexposed Flat Sky -->
+              <rect x="0" y="0" width="800" height="220" fill="#A1A1AA"/>
+              <!-- Uncorrected Converging Verticals & Muddy Shadows -->
+              <polygon points="150,90 660,115 690,360 120,360" fill="#3F3F46"/>
+              <polygon points="210,145 590,160 605,360 195,360" fill="#27272A"/>
+              <rect x="0" y="360" width="800" height="90" fill="#333338"/>
+              <text x="36" y="42" fill="#18181B" font-family="monospace" font-size="13" font-weight="bold">RAW PLATE // BLOWN HIGHLIGHTS &amp; CONVERGING VERTICALS</text>
+            </svg>
+          `;
+        } else {
+          return `
+            <svg viewBox="0 0 800 450" class="w-full h-full object-cover">
+              <defs>
+                <linearGradient id="twilightSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1E293B"/>
+                  <stop offset="65%" stop-color="#7C2D12"/>
+                  <stop offset="100%" stop-color="#D97757"/>
+                </linearGradient>
+                <linearGradient id="warmInterior" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FDE68A"/>
+                  <stop offset="100%" stop-color="#D97757"/>
+                </linearGradient>
+              </defs>
+              <!-- Twilight Sky -->
+              <rect width="800" height="250" fill="url(#twilightSky)"/>
+              <!-- True Tilt-Shift Architectural Pavilion -->
+              <rect x="130" y="95" width="540" height="24" fill="#1C1917"/>
+              <rect x="155" y="119" width="490" height="231" fill="#292524"/>
+              <!-- Warm Glowing Courtyard & Timber Joinery -->
+              <rect x="200" y="145" width="400" height="205" fill="url(#warmInterior)" opacity="0.88"/>
+              <!-- Crisp Architectural Columns -->
+              <rect x="295" y="119" width="16" height="231" fill="#1C1917"/>
+              <rect x="485" y="119" width="16" height="231" fill="#1C1917"/>
+              <!-- Reflective Courtyard Pool -->
+              <rect x="0" y="350" width="800" height="100" fill="#0F172A"/>
+              <rect x="200" y="355" width="400" height="85" fill="#D97757" opacity="0.24"/>
+              <text x="36" y="42" fill="#F5F4F0" font-family="monospace" font-size="12">GRADED MONOGRAPH // 24MM TILT-SHIFT &amp; TWILIGHT BALANCE</text>
+            </svg>
+          `;
+        }
+      }
+    }
+
+    // =========================================================================
+    // PAGE VIEWS RENDERERS
+    // =========================================================================
+    function renderHome(data) {
+      const featuredProjects = data.projects.slice(0, 2);
+      return `
+        <section class="page-section space-y-14 sm:space-y-20">
+          <!-- Hero Section -->
+          <div class="pt-4 sm:pt-8 space-y-7 max-w-4xl">
+            <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-medium">${data.availability}</span>
+              <span class="text-zinc-500">•</span>
+              <span class="font-mono text-[11px] text-zinc-400">${data.location}</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[68px] leading-[1.05] tracking-tight">
+              ${data.heroHeadline}
+            </h1>
+
+            <p class="text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
+              ${data.heroSub}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="navigateTo('projects')"
+                class="px-6 py-3.5 rounded-xl bg-terracotta text-white font-semibold text-sm hover:bg-terracotta/90 transition-all shadow-lg shadow-terracotta/15">
+                Explore Selected Work →
+              </button>
+              <button onclick="navigateTo('contact')"
+                class="px-6 py-3.5 rounded-xl border border-white/15 bg-white/[0.03] hover:border-terracotta/60 font-medium text-sm transition-all">
+                Book a Discovery Call
+              </button>
+              <button onclick="downloadPortfolioBrochure()"
+                class="px-5 py-3.5 rounded-xl border border-white/10 text-zinc-300 hover:text-white font-mono text-xs transition-all">
+                ↓ Resume / Brochure
+              </button>
+            </div>
+          </div>
+
+          <!-- Key Editorial Metrics Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            ${data.metrics.map(m => `
+              <div class="p-5 sm:p-6 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/20 transition-colors">
+                <div class="font-serif text-3xl sm:text-4xl text-terracotta">${m.value}</div>
+                <div class="text-xs font-mono text-zinc-400 mt-1.5 uppercase tracking-wider">${m.label}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Featured Selected Works Preview -->
+          <div class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-terracotta">Curated Index</span>
+                <h2 class="font-serif text-3xl sm:text-4xl mt-1">Featured Case Studies</h2>
+              </div>
+              <button onclick="navigateTo('projects')" class="text-xs font-mono text-zinc-300 hover:text-terracotta transition-colors">
+                View All ${data.projects.length} Projects &amp; Before/After Sliders →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${featuredProjects.map(project => `
+                <article onclick="openProjectModal('${project.id}')"
+                  class="group cursor-pointer rounded-2xl border border-white/10 bg-charcoal/70 overflow-hidden hover:border-terracotta/60 transition-all flex flex-col">
+                  <div class="aspect-[16/9] w-full overflow-hidden border-b border-white/10 relative">
+                    ${renderVisualArtwork(project.afterType, true)}
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/15 font-mono text-[11px] text-amberGold">
+                      Interactive Before/After
+                    </span>
+                  </div>
+                  <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                      <div class="flex items-center justify-between text-xs font-mono text-zinc-400">
+                        <span>${project.category} • ${project.year}</span>
+                        <span class="text-emerald-400">${project.impact}</span>
+                      </div>
+                      <h3 class="font-serif text-2xl sm:text-3xl mt-2 group-hover:text-terracotta transition-colors">
+                        ${project.title}
+                      </h3>
+                      <p class="text-sm text-zinc-400 mt-2 line-clamp-2">${project.summary}</p>
+                    </div>
+                    <div class="pt-2 flex items-center justify-between text-xs font-medium text-zinc-300">
+                      <span>Client: ${project.client}</span>
+                      <span class="text-terracotta group-hover:translate-x-1 transition-transform">Open Case Study →</span>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- ₹1,500 Portfolio Package Value Strip -->
+          <div class="rounded-2xl border border-terracotta/30 bg-gradient-to-r from-terracotta/10 via-charcoal to-charcoal p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-amberGold">
+                <span>✦ ₹1,500 PERSONAL &amp; FREELANCER PORTFOLIO PACKAGE</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl">Want a bespoke, sub-second portfolio like this?</h3>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                Includes all 5 editorial pages, filterable case-study modals with interactive Before/After sliders, instant resume download, mobile-first responsiveness, and <span class="text-white font-semibold">&lt;1 second load performance</span>.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <button onclick="downloadPortfolioBrochure()" class="px-5 py-3 rounded-xl bg-white text-obsidian font-semibold text-xs hover:bg-zinc-200 transition-colors">
+                Download ₹1,500 Package Spec
+              </button>
+              <button onclick="navigateTo('contact')" class="px-5 py-3 rounded-xl border border-white/20 hover:border-terracotta text-xs font-semibold transition-colors">
+                Inquire Now
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAbout(data) {
+      return `
+        <section class="page-section space-y-12">
+          <div class="border-b border-white/10 pb-6">
+            <span class="font-mono text-xs uppercase tracking-widest text-terracotta">01 / Biography &amp; Ethos</span>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl mt-2">About ${data.name}</h1>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Left Narrative Column -->
+            <div class="lg:col-span-7 space-y-5">
+              <p class="font-serif italic text-2xl sm:text-3xl text-amberGold leading-snug">
+                “${data.about.lead}”
+              </p>
+              ${data.about.paragraphs.map(p => `
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">${p}</p>
+              `).join('')}
+
+              <div class="pt-4 flex flex-wrap gap-3">
+                <button onclick="downloadPortfolioBrochure()"
+                  class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-terracotta text-white font-semibold text-xs hover:bg-terracotta/90 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"></path>
+                  </svg>
+                  Download Full Resume &amp; Brochure
+                </button>
+                <button onclick="navigateTo('projects')"
+                  class="px-5 py-3 rounded-xl border border-white/15 hover:border-terracotta/60 text-xs font-medium transition-colors">
+                  Inspect Case Studies →
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Experience Timeline -->
+            <div class="lg:col-span-5 rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-6">
+              <h2 class="font-mono text-xs uppercase tracking-wider text-zinc-400">Career &amp; Practice Timeline</h2>
+              <div class="space-y-6 border-l border-white/15 pl-5">
+                ${data.about.timeline.map(item => `
+                  <div class="relative">
+                    <span class="w-2.5 h-2.5 rounded-full bg-terracotta absolute -left-[25px] top-1.5 ring-4 ring-obsidian"></span>
+                    <span class="font-mono text-[11px] text-amberGold">${item.period}</span>
+                    <h3 class="font-semibold text-base mt-0.5">${item.title}</h3>
+                    <div class="text-xs text-zinc-400">${item.org}</div>
+                    <p class="text-xs text-zinc-300 mt-2 leading-relaxed">${item.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSkills(data) {
+      return `
+        <section class="page-section space-y-12">
+          <div class="border-b border-white/10 pb-6">
+            <span class="font-mono text-xs uppercase tracking-widest text-terracotta">02 / Capabilities &amp; Craft</span>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl mt-2">Skills &amp; Expertise</h1>
+            <p class="text-sm sm:text-base text-zinc-400 mt-3 max-w-2xl">
+              Specialized disciplines, technical workflows, and deliverables refined over years of independent practice.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${data.skills.map((group, idx) => `
+              <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-7 flex flex-col justify-between space-y-6 hover:border-terracotta/50 transition-colors">
+                <div>
+                  <span class="font-mono text-xs text-terracotta">0${idx + 1}</span>
+                  <h2 class="font-serif text-2xl sm:text-3xl mt-1">${group.category}</h2>
+                  <ul class="mt-5 space-y-3">
+                    ${group.items.map(skill => `
+                      <li class="flex items-start gap-2.5 text-sm text-zinc-300">
+                        <span class="text-terracotta mt-1">✦</span>
+                        <span>${skill}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+                <div class="pt-4 border-t border-white/10 font-mono text-[11px] text-zinc-500">
+                  Production-ready standard
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Engagement Process Strip -->
+          <div class="rounded-2xl border border-white/10 bg-charcoal/70 p-6 sm:p-8 space-y-6">
+            <h3 class="font-serif text-2xl sm:text-3xl">How We Collaborate</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div class="space-y-1.5">
+                <span class="font-mono text-xs text-amberGold">STEP 01 • BRIEF &amp; AUDIT</span>
+                <h4 class="font-semibold text-base">Scope &amp; Creative Direction</h4>
+                <p class="text-xs text-zinc-400 leading-relaxed">Aligned goals, clear deliverables, and transparent timeline within 24 hours.</p>
+              </div>
+              <div class="space-y-1.5">
+                <span class="font-mono text-xs text-amberGold">STEP 02 • CRAFT &amp; ITERATION</span>
+                <h4 class="font-semibold text-base">Focused Execution</h4>
+                <p class="text-xs text-zinc-400 leading-relaxed">Async milestone previews with structured feedback loops—zero wasted meetings.</p>
+              </div>
+              <div class="space-y-1.5">
+                <span class="font-mono text-xs text-amberGold">STEP 03 • HANDOFF &amp; LAUNCH</span>
+                <h4 class="font-semibold text-base">Archival / Production Delivery</h4>
+                <p class="text-xs text-zinc-400 leading-relaxed">Organized source files, licensed assets, and post-launch support.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProjects(data) {
+      const filtered = state.projectFilter === 'All'
+        ? data.projects
+        : data.projects.filter(p => p.category === state.projectFilter);
+
+      return `
+        <section class="page-section space-y-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-6">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-terracotta">03 / Selected Archive</span>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl mt-2">Selected Projects</h1>
+              <p class="text-sm text-zinc-400 mt-2">Click any project card to inspect the full case study &amp; interactive Before/After comparison slider.</p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div role="tablist" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+              ${data.categories.map(cat => {
+                const active = state.projectFilter === cat;
+                return `
+                  <button onclick="setProjectFilter('${cat}')"
+                    class="px-4 py-2 rounded-full text-xs font-medium transition-all ${
+                      active
+                        ? 'bg-terracotta text-white shadow-sm'
+                        : 'border border-white/15 bg-white/[0.03] text-zinc-300 hover:border-terracotta/50'
+                    }">
+                    ${cat}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Filterable Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${filtered.map(project => `
+              <article onclick="openProjectModal('${project.id}')"
+                class="group cursor-pointer rounded-2xl border border-white/10 bg-charcoal/80 overflow-hidden hover:border-terracotta/70 transition-all flex flex-col">
+                <div class="aspect-[16/10] w-full overflow-hidden border-b border-white/10 relative">
+                  ${renderVisualArtwork(project.afterType, true)}
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80"></div>
+                  <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-sm border border-white/15 font-mono text-[10px] text-white">
+                    ⇄ Before / After Slider
+                  </span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div class="flex items-center justify-between font-mono text-[11px] text-zinc-400">
+                      <span>${project.category}</span>
+                      <span>${project.year}</span>
+                    </div>
+                    <h2 class="font-serif text-2xl mt-1.5 group-hover:text-terracotta transition-colors">
+                      ${project.title}
+                    </h2>
+                    <p class="text-xs text-zinc-400 mt-2 leading-relaxed">${project.summary}</p>
+                  </div>
+
+                  <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                    <span class="font-mono text-[11px] text-emerald-400">${project.impact}</span>
+                    <span class="text-terracotta font-medium">Inspect →</span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContact(data) {
+      return `
+        <section class="page-section space-y-12">
+          <div class="border-b border-white/10 pb-6">
+            <span class="font-mono text-xs uppercase tracking-widest text-terracotta">04 / Direct Inquiry</span>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl mt-2">Start a Conversation</h1>
+            <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+              Commission a project, request a consultation, or order your own <span class="text-amberGold font-medium">₹1,500 Personal &amp; Freelancer Portfolio</span>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Contact Form -->
+            <form id="contact-form" onsubmit="handleContactSubmit(event)"
+              class="lg:col-span-7 rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="c-name" class="block text-xs font-mono text-zinc-400 mb-1.5">YOUR NAME *</label>
+                  <input id="c-name" type="text" required placeholder="e.g. Aarav Mehta"
+                    class="w-full px-4 py-3 rounded-xl border border-white/15 bg-black/30 text-sm focus:outline-none focus:border-terracotta transition-colors" />
+                </div>
+                <div>
+                  <label for="c-email" class="block text-xs font-mono text-zinc-400 mb-1.5">EMAIL ADDRESS *</label>
+                  <input id="c-email" type="email" required placeholder="aarav@company.in"
+                    class="w-full px-4 py-3 rounded-xl border border-white/15 bg-black/30 text-sm focus:outline-none focus:border-terracotta transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="c-type" class="block text-xs font-mono text-zinc-400 mb-1.5">INQUIRY TYPE</label>
+                <select id="c-type"
+                  class="w-full px-4 py-3 rounded-xl border border-white/15 bg-charcoal text-sm focus:outline-none focus:border-terracotta transition-colors">
+                  <option value="commission">Client Project / Consultation (${data.name})</option>
+                  <option value="package">Order ₹1,500 Portfolio Website Package</option>
+                  <option value="retainer">Advisory / Monthly Retainer</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="c-message" class="block text-xs font-mono text-zinc-400 mb-1.5">PROJECT BRIEF &amp; TIMELINE *</label>
+                <textarea id="c-message" rows="4" required placeholder="Share a few lines about your goals, timeline, and budget..."
+                  class="w-full px-4 py-3 rounded-xl border border-white/15 bg-black/30 text-sm focus:outline-none focus:border-terracotta transition-colors"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-terracotta text-white font-semibold text-sm hover:bg-terracotta/90 transition-all">
+                Send Inquiry →
+              </button>
+
+              <div id="contact-confirmation" class="hidden p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-xs leading-relaxed">
+                ✓ Thank you! Your inquiry has been logged for <strong>${data.name}</strong>. Expect a direct reply within 1 business day.
+              </div>
+            </form>
+
+            <!-- Direct Channels & Socials -->
+            <div class="lg:col-span-5 space-y-5">
+              <div class="rounded-2xl border border-white/10 bg-charcoal/70 p-6 space-y-4">
+                <h2 class="font-mono text-xs uppercase tracking-wider text-zinc-400">Direct Coordinates</h2>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-white/10 bg-black/20">
+                    <div>
+                      <span class="block text-[11px] font-mono text-zinc-400">EMAIL</span>
+                      <span class="text-sm font-medium">${data.email}</span>
+                    </div>
+                    <button type="button" onclick="copyText('${data.email}')"
+                      class="px-3 py-1.5 rounded-lg border border-white/15 hover:border-terracotta text-xs font-mono transition-colors">
+                      Copy
+                    </button>
+                  </div>
+
+                  <div class="p-3 rounded-xl border border-white/10 bg-black/20">
+                    <span class="block text-[11px] font-mono text-zinc-400">PHONE / WHATSAPP</span>
+                    <span class="text-sm font-medium">${data.phone}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Social & LinkedIn Links -->
+              <div class="rounded-2xl border border-white/10 bg-charcoal/70 p-6 space-y-4">
+                <h2 class="font-mono text-xs uppercase tracking-wider text-zinc-400">Social &amp; Editorial Profiles</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${data.socials.map(s => `
+                    <a href="${s.url}" target="_blank" rel="noopener noreferrer"
+                      class="p-3 rounded-xl border border-white/10 hover:border-terracotta/60 bg-white/[0.02] transition-all flex items-center justify-between group">
+                      <div>
+                        <span class="block text-xs font-semibold group-hover:text-terracotta transition-colors">${s.label}</span>
+                        <span class="block text-[11px] font-mono text-zinc-400 truncate max-w-[140px]">${s.handle}</span>
+                      </div>
+                      <span class="text-zinc-400 group-hover:text-terracotta">↗</span>
+                    </a>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIVE CASE-STUDY MODAL WITH BEFORE / AFTER SLIDER
+    // =========================================================================
+    function openProjectModal(projectId) {
+      const data = PORTFOLIOS[state.persona];
+      const project = data.projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      state.sliderPercent = 52;
+      document.getElementById('modal-category').textContent = `${project.category} • ${project.year} • ${project.client}`;
+      document.getElementById('modal-title').textContent = project.title;
+
+      const modalBody = document.getElementById('modal-body');
+      modalBody.innerHTML = `
+        <!-- Interactive Before/After Comparison Viewport -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+            <span>← Drag or Tap to Compare Transformation</span>
+            <span id="ba-percent-label" class="text-amberGold">52% Split</span>
+          </div>
+
+          <div id="ba-container" class="ba-slider-container relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-white/15 cursor-ew-resize">
+            <!-- Base Layer: AFTER -->
+            <div class="absolute inset-0 w-full h-full">
+              ${renderVisualArtwork(project.afterType, true)}
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-terracotta text-white font-mono text-[11px] font-medium shadow">
+                AFTER: ${project.afterLabel}
+              </span>
+            </div>
+
+            <!-- Clipped Overlay Layer: BEFORE -->
+            <div id="ba-before-clip" class="absolute inset-0 w-full h-full" style="clip-path: inset(0 ${100 - state.sliderPercent}% 0 0);">
+              ${renderVisualArtwork(project.beforeType, false)}
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/80 text-zinc-200 border border-white/15 font-mono text-[11px]">
+                BEFORE: ${project.beforeLabel}
+              </span>
+            </div>
+
+            <!-- Vertical Divider & Handle -->
+            <div id="ba-divider" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.8)] pointer-events-none" style="left: ${state.sliderPercent}%;">
+              <div class="w-9 h-9 rounded-full bg-white text-obsidian shadow-xl flex items-center justify-center font-mono text-xs font-bold -translate-x-1/2 absolute top-1/2 -translate-y-1/2 border-2 border-terracotta">
+                ⇄
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessible Range Control for Keyboard & Fine Touch -->
+          <input type="range" min="5" max="95" value="${state.sliderPercent}" aria-label="Before and After Comparison Slider"
+            oninput="updateBeforeAfterSlider(this.value)"
+            class="w-full accent-terracotta cursor-pointer h-1.5 bg-white/10 rounded-lg" />
+        </div>
+
+        <!-- Case Study Narrative Breakdown -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+            <span class="font-mono text-[11px] uppercase text-zinc-400">01. The Challenge</span>
+            <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">${project.problem}</p>
+          </div>
+          <div class="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+            <span class="font-mono text-[11px] uppercase text-zinc-400">02. The Execution</span>
+            <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">${project.solution}</p>
+          </div>
+          <div class="p-4 rounded-xl border border-terracotta/40 bg-terracotta/10">
+            <span class="font-mono text-[11px] uppercase text-amberGold">03. Measured Impact</span>
+            <p class="font-serif text-2xl text-white mt-1.5">${project.impact}</p>
+            <p class="text-xs text-zinc-300 mt-1">Delivered on schedule for ${project.client}.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+          <button onclick="closeProjectModal(); navigateTo('contact');"
+            class="px-5 py-2.5 rounded-xl bg-terracotta text-white text-xs font-semibold hover:bg-terracotta/90 transition-colors">
+            Request Similar Project →
+          </button>
+          <button onclick="closeProjectModal()"
+            class="px-4 py-2.5 rounded-xl border border-white/15 text-xs text-zinc-300 hover:text-white">
+            Close Preview
+          </button>
+        </div>
+      `;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      bindSliderPointerEvents();
+    }
+
+    function updateBeforeAfterSlider(val) {
+      state.sliderPercent = Math.max(5, Math.min(95, Number(val)));
+      const clip = document.getElementById('ba-before-clip');
+      const divider = document.getElementById('ba-divider');
+      const label = document.getElementById('ba-percent-label');
+      if (clip) clip.style.clipPath = `inset(0 ${100 - state.sliderPercent}% 0 0)`;
+      if (divider) divider.style.left = `${state.sliderPercent}%`;
+      if (label) label.textContent = `${Math.round(state.sliderPercent)}% Split`;
+    }
+
+    function bindSliderPointerEvents() {
+      const container = document.getElementById('ba-container');
+      if (!container) return;
+
+      let dragging = false;
+      const computePosition = (clientX) => {
+        const rect = container.getBoundingClientRect();
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        updateBeforeAfterSlider(pct);
+      };
+
+      container.addEventListener('mousedown', (e) => {
+        dragging = true;
+        computePosition(e.clientX);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (dragging) computePosition(e.clientX);
+      });
+      window.addEventListener('mouseup', () => { dragging = false; });
+
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) computePosition(e.touches[0].clientX);
+      }, { passive: true });
+      container.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) computePosition(e.touches[0].clientX);
+      }, { passive: true });
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // DOWNLOADABLE RESUME / ₹1,500 PORTFOLIO BROCHURE GENERATOR
+    // =========================================================================
+    function downloadPortfolioBrochure() {
+      const data = PORTFOLIOS[state.persona];
+      const brochureContent = [
+        `====================================================================`,
+        `${data.name.toUpperCase()} — ${data.role.toUpperCase()}`,
+        `${data.location}`,
+        `Email: ${data.email} | Phone: ${data.phone}`,
+        `====================================================================`,
+        ``,
+        `EXECUTIVE SUMMARY`,
+        `${data.heroHeadline}`,
+        `${data.heroSub}`,
+        ``,
+        `KEY METRICS`,
+        ...data.metrics.map(m => `• ${m.value} — ${m.label}`),
+        ``,
+        `EXPERIENCE TIMELINE`,
+        ...data.about.timeline.map(t => `• [${t.period}] ${t.title} @ ${t.org}\n  ${t.desc}`),
+        ``,
+        `CORE SKILLS & EXPERTISE`,
+        ...data.skills.map(s => `• ${s.category}: ${s.items.join(', ')}`),
+        ``,
+        `SELECTED PROJECTS`,
+        ...data.projects.map(p => `• ${p.title} (${p.category}, ${p.year}) — Impact: ${p.impact}\n  ${p.summary}`),
+        ``,
+        `--------------------------------------------------------------------`,
+        `PORTFOLIO PACKAGE SPECIFICATION: ₹1,500 PERSONAL & FREELANCER EDITION`,
+        `• Ultra-fast (<1s load) Single-Page Editorial Architecture`,
+        `• 5 Complete Views: Home, About Me, Skills, Filterable Projects, Contact`,
+        `• Interactive Case-Study Modals with Before/After Comparison Slider`,
+        `• Instant Resume/Brochure Download & Direct Social/LinkedIn Integration`,
+        `====================================================================`
+      ].join('\n');
+
+      const blob = new Blob([brochureContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${data.name.replace(/\s+/g, '_')}_Resume_and_Portfolio_Brochure.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Downloaded ${data.name}'s Resume & ₹1,500 Brochure!`);
+    }
+
+    // =========================================================================
+    // NAVIGATION, THEME, CLIPBOARD & STATE MANAGEMENT
+    // =========================================================================
+    function navigateTo(route) {
+      state.route = route;
+      document.getElementById('mobile-menu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function switchPersona(personaKey) {
+      state.persona = personaKey;
+      state.projectFilter = 'All';
+
+      // Update floating switcher pill styles
+      const priyaBtn = document.getElementById('persona-priya-btn');
+      const rohanBtn = document.getElementById('persona-rohan-btn');
+      if (personaKey === 'priya') {
+        priyaBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all bg-terracotta text-white';
+        rohanBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all text-zinc-400 hover:text-white';
+      } else {
+        rohanBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all bg-terracotta text-white';
+        priyaBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all text-zinc-400 hover:text-white';
+      }
+
+      renderApp();
+      showToast(`Switched preview to ${PORTFOLIOS[personaKey].name}`);
+    }
+
+    function setProjectFilter(category) {
+      state.projectFilter = category;
+      renderApp();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function toggleTheme() {
+      const body = document.body;
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+
+      if (state.theme === 'dark') {
+        state.theme = 'light';
+        body.classList.remove('bg-obsidian', 'text-alabaster');
+        body.classList.add('bg-alabaster', 'text-zinc-900');
+        sun.classList.remove('hidden');
+        moon.classList.add('hidden');
+        // Adjust subtle surface contrast for light editorial paper mode
+        document.querySelectorAll('header').forEach(el => {
+          el.classList.remove('bg-obsidian/85');
+          el.classList.add('bg-alabaster/90', 'border-black/10');
+        });
+      } else {
+        state.theme = 'dark';
+        body.classList.remove('bg-alabaster', 'text-zinc-900');
+        body.classList.add('bg-obsidian', 'text-alabaster');
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+        document.querySelectorAll('header').forEach(el => {
+          el.classList.remove('bg-alabaster/90', 'border-black/10');
+          el.classList.add('bg-obsidian/85');
+        });
+      }
+      renderApp();
+    }
+
+    function copyText(text) {
+      // iFrame-safe clipboard helper
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${text} to clipboard`);
+      } catch (err) {
+        showToast(`Email: ${text}`);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const conf = document.getElementById('contact-confirmation');
+      if (conf) conf.classList.remove('hidden');
+      showToast('Inquiry sent successfully!');
+      event.target.reset();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function applyLightModeOverrides() {
+      if (state.theme !== 'light') return;
+      // Ensure dark cards stay readable with high-contrast dark surfaces in light paper mode
+      document.querySelectorAll('#app-content article, #app-content form, #app-content .rounded-2xl').forEach(card => {
+        if (!card.classList.contains('bg-charcoal')) {
+          card.classList.add('bg-zinc-900', 'text-alabaster');
+        }
+      });
+    }
+
+    function renderApp() {
+      const data = PORTFOLIOS[state.persona];
+
+      // Update Header Identity
+      document.getElementById('brand-monogram').textContent = data.monogram;
+      document.getElementById('brand-name').textContent = data.name;
+      document.getElementById('brand-role').textContent = data.role;
+      document.title = `${data.name} — ${data.role} | ₹1,500 Portfolio Package`;
+
+      // Update Active Navigation States
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === state.route;
+        if (isActive) {
+          btn.classList.add('bg-terracotta', 'text-white');
+          btn.classList.remove('text-zinc-400', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-terracotta', 'text-white');
+          btn.classList.add('text-zinc-400', 'hover:text-white');
+        }
+      });
+
+      // Render Active View
+      const container = document.getElementById('app-content');
+      if (state.route === 'home') container.innerHTML = renderHome(data);
+      else if (state.route === 'about') container.innerHTML = renderAbout(data);
+      else if (state.route === 'skills') container.innerHTML = renderSkills(data);
+      else if (state.route === 'projects') container.innerHTML = renderProjects(data);
+      else if (state.route === 'contact') container.innerHTML = renderContact(data);
+
+      applyLightModeOverrides();
+
+      // Update Footer
+      document.getElementById('footer-copy').textContent = `© 2026 ${data.name}. Crafted with Editorial Precision.`;
+      document.getElementById('footer-socials').innerHTML = data.socials.map(s => `
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer"
+          class="px-3 py-1.5 rounded-lg border border-white/10 hover:border-terracotta text-zinc-300 hover:text-terracotta transition-colors">
+          ${s.label} ↗
+        </a>
+      `).join('');
+    }
+
+    // Close modal on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // Initial Instant Boot
+    renderApp();
+    const elapsedSec = ((performance.now() - perfStart) / 1000).toFixed(2);
+    document.getElementById('load-time-metric').textContent = `${Math.max(0.08, Number(elapsedSec))}s`;
+  </script>
+</body>
+</html>
