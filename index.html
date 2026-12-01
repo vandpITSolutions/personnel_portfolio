@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Template — ₹1,500 Personal & Freelancer Showcase</title>
+  <meta name="description" content="Minimalist editorial personal and freelancer portfolio template featuring 5 pages, filterable gallery, interactive before/after case-study modals, and <1s load performance." />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            terracotta: '#D97757',
+            amberGold: '#D4A373',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #0C0C0E;
+      --bg-card: #141418;
+      --bg-elevated: rgba(255, 255, 255, 0.03);
+      --text-main: #F5F4F0;
+      --text-muted: #A1A1AA;
+      --border-main: rgba(255, 255, 255, 0.1);
+    }
+
+    html.light {
+      --bg-main: #F5F4F0;
+      --bg-card: #FFFFFF;
+      --bg-elevated: rgba(0, 0, 0, 0.03);
+      --text-main: #18181B;
+      --text-muted: #52525B;
+      --border-main: rgba(0, 0, 0, 0.12);
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(128, 128, 128, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(128, 128, 128, 0.06) 1px, transparent 1px);
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-main);
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-main);
+    }
+
+    .border-theme {
+      border-color: var(--border-main);
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    .page-section {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ba-slider-container {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta selection:text-white min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b border-theme" style="background-color: color-mix(in srgb, var(--bg-main) 88%, transparent);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <span id="brand-monogram" class="w-9 h-9 rounded-lg border border-theme surface-elevated flex items-center justify-center font-serif italic text-xl text-terracotta group-hover:border-terracotta transition-colors"></span>
+        <div>
+          <span id="brand-name" class="block text-sm font-semibold tracking-tight leading-none"></span>
+          <span id="brand-role" class="block text-[11px] font-mono text-muted mt-1"></span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation (Populated from NAV_ITEMS) -->
+      <nav id="desktop-nav" aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 surface-elevated border rounded-full p-1"></nav>
+
+      <!-- Header Utilities -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme" title="Switch Theme"
+          class="p-2 rounded-lg border border-theme surface-elevated hover:border-terracotta/60 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <button onclick="downloadResumeBrochure()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-terracotta text-white hover:bg-terracotta/90 transition-all shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"></path>
+          </svg>
+          <span>Resume / Brochure</span>
+        </button>
+
+        <button onclick="toggleMobileMenu()" aria-label="Open Menu"
+          class="md:hidden p-2 rounded-lg border border-theme surface-elevated">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-theme px-4 py-3 space-y-1 surface-card">
+      <div id="mobile-nav-links" class="space-y-1"></div>
+      <div class="pt-2 border-t border-theme">
+        <button onclick="downloadResumeBrochure()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-terracotta text-white">
+          Download Resume &amp; ₹1,500 Brochure
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"></main>
+
+  <!-- Footer -->
+  <footer class="border-t border-theme py-8 px-4 sm:px-6 lg:px-8 text-xs text-muted">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p id="footer-copy" class="font-medium"></p>
+        <p class="font-mono text-[11px]">
+          Load Time: <span id="load-time-metric" class="text-terracotta font-medium">0.12s</span> • Built on the <span class="underline decoration-terracotta/50">₹1,500 Portfolio Package</span>
+        </p>
+      </div>
+      <div id="footer-socials" class="flex flex-wrap items-center gap-2.5"></div>
+    </div>
+  </footer>
+
+  <!-- Case-Study & Before/After Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-4xl rounded-2xl border border-theme surface-card shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-theme">
+        <div>
+          <span id="modal-category" class="font-mono text-[11px] uppercase tracking-wider text-terracotta"></span>
+          <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl leading-tight mt-0.5"></h3>
+        </div>
+        <button onclick="closeProjectModal()" aria-label="Close Modal"
+          class="p-2 rounded-xl border border-theme surface-elevated hover:border-terracotta transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 sm:p-7 overflow-y-auto space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl border border-terracotta/50 surface-card shadow-xl text-xs font-medium">
+    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    const perfStart = performance.now();
+
+    // =========================================================================
+    // CENTRALIZED CONFIGURATION (EDIT HERE TO CUSTOMIZE FOR ANY CLIENT)
+    // =========================================================================
+    const NAV_ITEMS = [
+      { id: 'home', label: 'Home' },
+      { id: 'about', label: 'About Me' },
+      { id: 'skills', label: 'Skills & Expertise' },
+      { id: 'projects', label: 'Selected Projects' },
+      { id: 'contact', label: 'Contact' }
+    ];
+
+    const PORTFOLIO_CONFIG = {
+      monogram: "Y.",
+      name: "Your Name",
+      role: "Creative Specialist & Independent Consultant",
+      location: "Your City, Country • Available Worldwide",
+      availability: "Available for Q1/Q2 Commissions & Consulting",
+      email: "hello@yourdomain.com",
+      phone: "+00 00000 00000",
+      heroHeadline: "Crafting purposeful, high-impact work with editorial clarity and precision.",
+      heroSub: "Independent specialist partnering with ambitious founders, studios, and brands to turn complex ideas into timeless digital and visual experiences.",
+      metrics: [
+        { value: "40+", label: "Projects Delivered" },
+        { value: "+38%", label: "Avg. Client Impact" },
+        { value: "6+ Yrs", label: "Domain Experience" },
+        { value: "< 0.5s", label: "Page Load Speed" }
+      ],
+      about: {
+        lead: "Thoughtful craft is the quiet advantage that separates memorable brands from forgettable noise.",
+        paragraphs: [
+          "I work directly with founders, creative directors, and growing teams to solve core visual, spatial, or product challenges—eliminating unnecessary complexity at every step.",
+          "Every engagement is structured around transparent milestones, clean deliverables, and measurable outcomes rather than bloated agency overhead.",
+          "This website is powered by the ₹1,500 Personal & Freelancer Portfolio Package, engineered for instant loading, crisp editorial typography, and effortless customization."
+        ],
+        timeline: [
+          {
+            period: "2023 — Present",
+            title: "Independent Principal Consultant",
+            org: "Independent Practice",
+            desc: "Advising startups, studios, and boutique brands on end-to-end execution and strategy."
+          },
+          {
+            period: "2020 — 2023",
+            title: "Senior Specialist",
+            org: "Studio Collective",
+            desc: "Led flagship client deliverables, design systems, and visual direction across 25+ launches."
+          },
+          {
+            period: "2018 — 2020",
+            title: "Associate Practitioner",
+            org: "Creative Lab",
+            desc: "Built foundational expertise in user research, prototyping, and production workflows."
+          }
+        ]
+      },
+      skills: [
+        {
+          category: "Strategy & Direction",
+          items: [
+            "Discovery & Needs Audits",
+            "Concept Architecture & Scoping",
+            "Art & Visual Direction",
+            "Workflow Optimization",
+            "Conversion & Performance Review"
+          ]
+        },
+        {
+          category: "Core Craft & Execution",
+          items: [
+            "Editorial Systems & Typography",
+            "Interactive Prototyping",
+            "High-Contrast Dark & Light UI",
+            "Responsive Layout Engineering",
+            "Quality Assurance & Polish"
+          ]
+        },
+        {
+          category: "Tools & Deliverables",
+          items: [
+            "Figma, Adobe Suite & Modern Web",
+            "Component & Asset Libraries",
+            "Production-Ready Source Files",
+            "Commercial Usage Licensing",
+            "Post-Launch Support & Handoff"
+          ]
+        }
+      ],
+      categories: ["All", "Branding & Web", "Product UX", "Visual Case Study"],
+      projects: [
+        {
+          id: "project-one",
+          title: "Flagship Platform Redesign",
+          category: "Product UX",
+          year: "2025",
+          client: "Client Alpha",
+          impact: "+42% user task completion",
+          summary: "Complete restructuring of a multi-step client dashboard, replacing cluttered legacy views with a calm, scannable interface.",
+          problem: "Users struggled with dense, unorganized data tables and high drop-off during key onboarding workflows.",
+          solution: "Introduced progressive disclosure cards, clear visual hierarchy, and high-contrast action triggers.",
+          beforeLabel: "Legacy Cluttered Layout",
+          afterLabel: "Streamlined Editorial UI",
+          variant: "ui"
+        },
+        {
+          id: "project-two",
+          title: "Modular Brand & Design System",
+          category: "Branding & Web",
+          year: "2025",
+          client: "Client Beta",
+          impact: "3x faster launch velocity",
+          summary: "Unified brand identity, typography scale, and reusable web components engineered for sub-second performance.",
+          problem: "Fragmented visual styles across web pages created inconsistent user trust and slow engineering handoffs.",
+          solution: "Created a semantic token system with accessible contrast ratios and standardized responsive templates.",
+          beforeLabel: "Fragmented Legacy Pages",
+          afterLabel: "Unified System Architecture",
+          variant: "system"
+        },
+        {
+          id: "project-three",
+          title: "Editorial Monograph & Showcase",
+          category: "Visual Case Study",
+          year: "2024",
+          client: "Client Gamma",
+          impact: "+55% qualified inbound leads",
+          summary: "Minimalist digital monograph highlighting flagship projects with interactive before-and-after visual comparisons.",
+          problem: "Heavy templates caused 5-second load times on mobile devices, hurting visitor retention.",
+          solution: "Built a zero-dependency editorial layout with instant filtering and lightweight vector/image framing.",
+          beforeLabel: "Unbalanced Raw Presentation",
+          afterLabel: "Curated Editorial Monograph",
+          variant: "editorial"
+        }
+      ],
+      socials: [
+        { label: "LinkedIn", url: "https://linkedin.com", handle: "/in/your-profile" },
+        { label: "Portfolio", url: "https://behance.net", handle: "behance.net/yourname" },
+        { label: "Instagram", url: "https://instagram.com", handle: "@yourhandle" },
+        { label: "X / Twitter", url: "https://x.com", handle: "@yourhandle" }
+      ]
+    };
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      route: 'home',
+      projectFilter: 'All',
+      theme: 'dark',
+      sliderPercent: 50
+    };
+
+    // =========================================================================
+    // ZERO-LATENCY VECTOR PLACEHOLDERS FOR BEFORE/AFTER PREVIEWS
+    // =========================================================================
+    function renderComparisonArtwork(variant, isAfter) {
+      if (!isAfter) {
+        return `
+          <svg viewBox="0 0 800 450" class="w-full h-full object-cover">
+            <rect width="800" height="450" fill="#27272A"/>
+            <rect x="28" y="28" width="744" height="42" rx="6" fill="#3F3F46"/>
+            <text x="46" y="54" fill="#D4D4D8" font-family="monospace" font-size="13">BEFORE // UNSTRUCTURED LAYOUT &amp; LOW HIERARCHY</text>
+            <rect x="28" y="88" width="220" height="334" rx="6" fill="#323238"/>
+            <rect x="266" y="88" width="506" height="155" rx="6" fill="#323238"/>
+            <rect x="266" y="260" width="506" height="162" rx="6" fill="#323238"/>
+            <line x1="28" y1="88" x2="772" y2="422" stroke="#71717A" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <line x1="772" y1="88" x2="28" y2="422" stroke="#71717A" stroke-width="1.5" stroke-dasharray="6 6"/>
+          </svg>
+        `;
+      }
+
+      const accent = variant === 'system' ? '#D4A373' : '#D97757';
+      return `
+        <svg viewBox="0 0 800 450" class="w-full h-full object-cover">
+          <rect width="800" height="450" fill="#121215"/>
+          <rect x="28" y="26" width="744" height="48" rx="12" fill="#1C1C21" stroke="${accent}" stroke-opacity="0.45"/>
+          <circle cx="54" cy="50" r="8" fill="${accent}"/>
+          <text x="74" y="54" fill="#F5F4F0" font-family="sans-serif" font-weight="600" font-size="14">AFTER // REFINED EDITORIAL ARCHITECTURE</text>
+          <rect x="28" y="92" width="236" height="110" rx="14" fill="#1A1A1F" stroke="#FFFFFF" stroke-opacity="0.1"/>
+          <text x="48" y="130" fill="#A1A1AA" font-family="monospace" font-size="11">METRIC 01</text>
+          <text x="48" y="168" fill="#F5F4F0" font-family="serif" font-size="34">+42% Lift</text>
+          <rect x="282" y="92" width="236" height="110" rx="14" fill="#1A1A1F" stroke="#FFFFFF" stroke-opacity="0.1"/>
+          <text x="302" y="130" fill="#A1A1AA" font-family="monospace" font-size="11">LOAD SPEED</text>
+          <text x="302" y="168" fill="#F5F4F0" font-family="serif" font-size="34">0.18 Sec</text>
+          <rect x="536" y="92" width="236" height="110" rx="14" fill="#1A1A1F" stroke="#FFFFFF" stroke-opacity="0.1"/>
+          <text x="556" y="130" fill="#A1A1AA" font-family="monospace" font-size="11">CONTRAST</text>
+          <text x="556" y="168" fill="#F5F4F0" font-family="serif" font-size="34">WCAG AA</text>
+          <rect x="28" y="220" width="744" height="202" rx="14" fill="#1A1A1F" stroke="#FFFFFF" stroke-opacity="0.1"/>
+          <path d="M56 380 Q 210 340, 360 295 T 740 245" fill="none" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M56 380 Q 210 340, 360 295 T 740 245 L 740 402 L 56 402 Z" fill="${accent}" fill-opacity="0.14"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE VIEWS
+    // =========================================================================
+    function renderHome(cfg) {
+      return `
+        <section class="page-section space-y-14 sm:space-y-20">
+          <!-- Hero -->
+          <div class="pt-4 sm:pt-8 space-y-7 max-w-4xl">
+            <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-theme surface-elevated text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-medium">${cfg.availability}</span>
+              <span class="text-muted">•</span>
+              <span class="font-mono text-[11px] text-muted">${cfg.location}</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[66px] leading-[1.05] tracking-tight">
+              ${cfg.heroHeadline}
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+              ${cfg.heroSub}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="navigateTo('projects')"
+                class="px-6 py-3.5 rounded-xl bg-terracotta text-white font-semibold text-sm hover:bg-terracotta/90 transition-all shadow-lg shadow-terracotta/15">
+                Explore Selected Projects →
+              </button>
+              <button onclick="navigateTo('contact')"
+                class="px-6 py-3.5 rounded-xl border border-theme surface-elevated hover:border-terracotta/60 font-medium text-sm transition-all">
+                Start a Conversation
+              </button>
+              <button onclick="downloadResumeBrochure()"
+                class="px-5 py-3.5 rounded-xl border border-theme text-muted hover:text-terracotta font-mono text-xs transition-all">
+                ↓ Resume / Brochure
+              </button>
+            </div>
+          </div>
+
+          <!-- Metrics Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            ${cfg.metrics.map(m => `
+              <div class="p-5 sm:p-6 rounded-2xl border border-theme surface-card">
+                <div class="font-serif text-3xl sm:text-4xl text-terracotta">${m.value}</div>
+                <div class="text-xs font-mono text-muted mt-1.5 uppercase tracking-wider">${m.label}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Featured Case Studies -->
+          <div class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-theme pb-4">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-terracotta">Selected Archive</span>
+                <h2 class="font-serif text-3xl sm:text-4xl mt-1">Featured Case Studies</h2>
+              </div>
+              <button onclick="navigateTo('projects')" class="text-xs font-mono text-muted hover:text-terracotta transition-colors">
+                View All Projects &amp; Before/After Modals →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${cfg.projects.slice(0, 2).map(project => `
+                <article onclick="openProjectModal('${project.id}')"
+                  class="group cursor-pointer rounded-2xl border border-theme surface-card overflow-hidden hover:border-terracotta/60 transition-all flex flex-col">
+                  <div class="aspect-[16/9] w-full overflow-hidden border-b border-theme relative">
+                    ${renderComparisonArtwork(project.variant, true)}
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/15 font-mono text-[11px] text-amberGold">
+                      Before / After Modal
+                    </span>
+                  </div>
+                  <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                      <div class="flex items-center justify-between text-xs font-mono text-muted">
+                        <span>${project.category} • ${project.year}</span>
+                        <span class="text-emerald-400">${project.impact}</span>
+                      </div>
+                      <h3 class="font-serif text-2xl sm:text-3xl mt-2 group-hover:text-terracotta transition-colors">
+                        ${project.title}
+                      </h3>
+                      <p class="text-sm text-muted mt-2">${project.summary}</p>
+                    </div>
+                    <div class="pt-2 flex items-center justify-between text-xs font-medium">
+                      <span class="text-muted">Client: ${project.client}</span>
+                      <span class="text-terracotta group-hover:translate-x-1 transition-transform">Inspect Case Study →</span>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- ₹1,500 Package Highlight -->
+          <div class="rounded-2xl border border-terracotta/35 surface-card p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <span class="font-mono text-xs text-amberGold">✦ ₹1,500 PERSONAL &amp; FREELANCER PORTFOLIO PACKAGE</span>
+              <h3 class="font-serif text-2xl sm:text-3xl">Engineered for speed, clarity, and effortless customization.</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Includes 5 structured pages, filterable gallery with Before/After case-study modals, instant resume/brochure download, and <span class="text-terracotta font-semibold">&lt;1 second load performance</span>.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <button onclick="downloadResumeBrochure()" class="px-5 py-3 rounded-xl bg-terracotta text-white font-semibold text-xs hover:bg-terracotta/90 transition-colors">
+                Download Package Spec
+              </button>
+              <button onclick="navigateTo('contact')" class="px-5 py-3 rounded-xl border border-theme surface-elevated hover:border-terracotta text-xs font-semibold transition-colors">
+                Get Started
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAbout(cfg) {
+      return `
+        <section class="page-section space-y-12">
+          <div class="border-b border-theme pb-6">
+            <span class="font-mono text-xs uppercase tracking-widest text-terracotta">01 / Profile &amp; Ethos</span>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl mt-2">About Me</h1>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <p class="font-serif italic text-2xl sm:text-3xl text-amberGold leading-snug">
+                “${cfg.about.lead}”
+              </p>
+              ${cfg.about.paragraphs.map(p => `
+                <p class="text-sm sm:text-base text-muted leading-relaxed">${p}</p>
+              `).join('')}
+
+              <div class="pt-4 flex flex-wrap gap-3">
+                <button onclick="downloadResumeBrochure()"
+                  class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-terracotta text-white font-semibold text-xs hover:bg-terracotta/90 transition-all">
+                  Download Full Resume &amp; Brochure
+                </button>
+                <button onclick="navigateTo('projects')"
+                  class="px-5 py-3 rounded-xl border border-theme surface-elevated hover:border-terracotta/60 text-xs font-medium transition-colors">
+                  Explore Selected Work →
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-2xl border border-theme surface-card p-6 space-y-6">
+              <h2 class="font-mono text-xs uppercase tracking-wider text-muted">Experience Timeline</h2>
+              <div class="space-y-6 border-l border-theme pl-5">
+                ${cfg.about.timeline.map(item => `
+                  <div class="relative">
+                    <span class="w-2.5 h-2.5 rounded-full bg-terracotta absolute -left-[25px] top-1.5"></span>
+                    <span class="font-mono text-[11px] text-amberGold">${item.period}</span>
+                    <h3 class="font-semibold text-base mt-0.5">${item.title}</h3>
+                    <div class="text-xs text-muted">${item.org}</div>
+                    <p class="text-xs text-muted mt-2 leading-relaxed">${item.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSkills(cfg) {
+      return `
+        <section class="page-section space-y-12">
+          <div class="border-b border-theme pb-6">
+            <span class="font-mono text-xs uppercase tracking-widest text-terracotta">02 / Capabilities</span>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl mt-2">Skills &amp; Expertise</h1>
+            <p class="text-sm sm:text-base text-muted mt-3 max-w-2xl">
+              Core disciplines, tools, and execution workflows tailored for independent consulting and client commissions.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${cfg.skills.map((group, idx) => `
+              <div class="rounded-2xl border border-theme surface-card p-6 sm:p-7 flex flex-col justify-between space-y-6 hover:border-terracotta/50 transition-colors">
+                <div>
+                  <span class="font-mono text-xs text-terracotta">0${idx + 1}</span>
+                  <h2 class="font-serif text-2xl sm:text-3xl mt-1">${group.category}</h2>
+                  <ul class="mt-5 space-y-3">
+                    ${group.items.map(skill => `
+                      <li class="flex items-start gap-2.5 text-sm text-muted">
+                        <span class="text-terracotta mt-0.5">✦</span>
+                        <span>${skill}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+                <div class="pt-4 border-t border-theme font-mono text-[11px] text-muted">
+                  Production-ready standard
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProjects(cfg) {
+      const filtered = state.projectFilter === 'All'
+        ? cfg.projects
+        : cfg.projects.filter(p => p.category === state.projectFilter);
+
+      return `
+        <section class="page-section space-y-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-theme pb-6">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-terracotta">03 / Archive</span>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl mt-2">Selected Projects</h1>
+              <p class="text-sm text-muted mt-2">Filter by category or open any project to compare Before &amp; After states.</p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div role="tablist" aria-label="Project Categories" class="flex flex-wrap gap-2">
+              ${cfg.categories.map(cat => `
+                <button onclick="setProjectFilter('${cat}')"
+                  class="px-4 py-2 rounded-full text-xs font-medium transition-all ${
+                    state.projectFilter === cat
+                      ? 'bg-terracotta text-white shadow-sm'
+                      : 'border border-theme surface-elevated text-muted hover:border-terracotta/50'
+                  }">
+                  ${cat}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${filtered.map(project => `
+              <article onclick="openProjectModal('${project.id}')"
+                class="group cursor-pointer rounded-2xl border border-theme surface-card overflow-hidden hover:border-terracotta/70 transition-all flex flex-col">
+                <div class="aspect-[16/10] w-full overflow-hidden border-b border-theme relative">
+                  ${renderComparisonArtwork(project.variant, true)}
+                  <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm border border-white/15 font-mono text-[10px] text-white">
+                    ⇄ Before / After Modal
+                  </span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div class="flex items-center justify-between font-mono text-[11px] text-muted">
+                      <span>${project.category}</span>
+                      <span>${project.year}</span>
+                    </div>
+                    <h2 class="font-serif text-2xl mt-1.5 group-hover:text-terracotta transition-colors">
+                      ${project.title}
+                    </h2>
+                    <p class="text-xs text-muted mt-2 leading-relaxed">${project.summary}</p>
+                  </div>
+                  <div class="pt-3 border-t border-theme flex items-center justify-between text-xs">
+                    <span class="font-mono text-[11px] text-emerald-400">${project.impact}</span>
+                    <span class="text-terracotta font-medium">Inspect →</span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContact(cfg) {
+      return `
+        <section class="page-section space-y-12">
+          <div class="border-b border-theme pb-6">
+            <span class="font-mono text-xs uppercase tracking-widest text-terracotta">04 / Inquiries</span>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl mt-2">Contact</h1>
+            <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl">
+              Reach out for project commissions, consulting inquiries, or to request the ₹1,500 Portfolio Package.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <form onsubmit="handleContactSubmit(event)"
+              class="lg:col-span-7 rounded-2xl border border-theme surface-card p-6 sm:p-8 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="c-name" class="block text-xs font-mono text-muted mb-1.5">YOUR NAME *</label>
+                  <input id="c-name" type="text" required placeholder="Alex Rivera"
+                    class="w-full px-4 py-3 rounded-xl border border-theme surface-elevated text-sm focus:outline-none focus:border-terracotta transition-colors" />
+                </div>
+                <div>
+                  <label for="c-email" class="block text-xs font-mono text-muted mb-1.5">EMAIL ADDRESS *</label>
+                  <input id="c-email" type="email" required placeholder="alex@example.com"
+                    class="w-full px-4 py-3 rounded-xl border border-theme surface-elevated text-sm focus:outline-none focus:border-terracotta transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="c-type" class="block text-xs font-mono text-muted mb-1.5">INQUIRY SUBJECT</label>
+                <select id="c-type"
+                  class="w-full px-4 py-3 rounded-xl border border-theme surface-card text-sm focus:outline-none focus:border-terracotta transition-colors">
+                  <option value="project">New Project / Freelance Commission</option>
+                  <option value="package">₹1,500 Portfolio Website Package</option>
+                  <option value="consulting">Advisory / Retainer Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="c-message" class="block text-xs font-mono text-muted mb-1.5">PROJECT DETAILS *</label>
+                <textarea id="c-message" rows="4" required placeholder="Share your project scope, goals, and preferred timeline..."
+                  class="w-full px-4 py-3 rounded-xl border border-theme surface-elevated text-sm focus:outline-none focus:border-terracotta transition-colors"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-terracotta text-white font-semibold text-sm hover:bg-terracotta/90 transition-all">
+                Send Message →
+              </button>
+
+              <div id="contact-confirmation" class="hidden p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 text-xs">
+                ✓ Thank you! Your message has been received. Expect a response within 24 hours.
+              </div>
+            </form>
+
+            <div class="lg:col-span-5 space-y-5">
+              <div class="rounded-2xl border border-theme surface-card p-6 space-y-4">
+                <h2 class="font-mono text-xs uppercase tracking-wider text-muted">Direct Contact</h2>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-theme surface-elevated">
+                    <div>
+                      <span class="block text-[11px] font-mono text-muted">EMAIL</span>
+                      <span class="text-sm font-medium">${cfg.email}</span>
+                    </div>
+                    <button type="button" onclick="copyText('${cfg.email}')"
+                      class="px-3 py-1.5 rounded-lg border border-theme hover:border-terracotta text-xs font-mono transition-colors">
+                      Copy
+                    </button>
+                  </div>
+                  <div class="p-3 rounded-xl border border-theme surface-elevated">
+                    <span class="block text-[11px] font-mono text-muted">PHONE</span>
+                    <span class="text-sm font-medium">${cfg.phone}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-theme surface-card p-6 space-y-4">
+                <h2 class="font-mono text-xs uppercase tracking-wider text-muted">Social &amp; LinkedIn Links</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${cfg.socials.map(s => `
+                    <a href="${s.url}" target="_blank" rel="noopener noreferrer"
+                      class="p-3 rounded-xl border border-theme surface-elevated hover:border-terracotta/60 transition-all flex items-center justify-between group">
+                      <div>
+                        <span class="block text-xs font-semibold group-hover:text-terracotta transition-colors">${s.label}</span>
+                        <span class="block text-[11px] font-mono text-muted truncate max-w-[140px]">${s.handle}</span>
+                      </div>
+                      <span class="text-muted group-hover:text-terracotta">↗</span>
+                    </a>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIVE BEFORE / AFTER CASE-STUDY MODAL
+    // =========================================================================
+    function openProjectModal(projectId) {
+      const project = PORTFOLIO_CONFIG.projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      state.sliderPercent = 50;
+      document.getElementById('modal-category').textContent = `${project.category} • ${project.year} • ${project.client}`;
+      document.getElementById('modal-title').textContent = project.title;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-mono text-muted">
+            <span>← Drag or Slide to Compare Before / After</span>
+            <span id="ba-percent-label" class="text-amberGold">50% Split</span>
+          </div>
+
+          <div id="ba-container" class="ba-slider-container relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-theme cursor-ew-resize">
+            <div class="absolute inset-0 w-full h-full">
+              ${renderComparisonArtwork(project.variant, true)}
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-terracotta text-white font-mono text-[11px] font-medium">
+                AFTER: ${project.afterLabel}
+              </span>
+            </div>
+
+            <div id="ba-before-clip" class="absolute inset-0 w-full h-full" style="clip-path: inset(0 50% 0 0);">
+              ${renderComparisonArtwork(project.variant, false)}
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/80 text-zinc-200 border border-white/15 font-mono text-[11px]">
+                BEFORE: ${project.beforeLabel}
+              </span>
+            </div>
+
+            <div id="ba-divider" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-lg pointer-events-none" style="left: 50%;">
+              <div class="w-9 h-9 rounded-full bg-white text-zinc-900 shadow-xl flex items-center justify-center font-mono text-xs font-bold -translate-x-1/2 absolute top-1/2 -translate-y-1/2 border-2 border-terracotta">
+                ⇄
+              </div>
+            </div>
+          </div>
+
+          <input type="range" min="5" max="95" value="50" aria-label="Before and After Comparison Slider"
+            oninput="updateSlider(this.value)"
+            class="w-full accent-terracotta cursor-pointer h-1.5 rounded-lg" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 rounded-xl border border-theme surface-elevated">
+            <span class="font-mono text-[11px] uppercase text-muted">01. Challenge</span>
+            <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">${project.problem}</p>
+          </div>
+          <div class="p-4 rounded-xl border border-theme surface-elevated">
+            <span class="font-mono text-[11px] uppercase text-muted">02. Execution</span>
+            <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">${project.solution}</p>
+          </div>
+          <div class="p-4 rounded-xl border border-terracotta/40 bg-terracotta/10">
+            <span class="font-mono text-[11px] uppercase text-amberGold">03. Outcome</span>
+            <p class="font-serif text-2xl mt-1.5">${project.impact}</p>
+            <p class="text-xs text-muted mt-1">Delivered for ${project.client}.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-theme">
+          <button onclick="closeProjectModal(); navigateTo('contact');"
+            class="px-5 py-2.5 rounded-xl bg-terracotta text-white text-xs font-semibold hover:bg-terracotta/90 transition-colors">
+            Inquire About Similar Work →
+          </button>
+          <button onclick="closeProjectModal()"
+            class="px-4 py-2.5 rounded-xl border border-theme text-xs text-muted hover:text-terracotta">
+            Close
+          </button>
+        </div>
+      `;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      bindSliderEvents();
+    }
+
+    function updateSlider(val) {
+      state.sliderPercent = Math.max(5, Math.min(95, Number(val)));
+      const clip = document.getElementById('ba-before-clip');
+      const divider = document.getElementById('ba-divider');
+      const label = document.getElementById('ba-percent-label');
+      if (clip) clip.style.clipPath = `inset(0 ${100 - state.sliderPercent}% 0 0)`;
+      if (divider) divider.style.left = `${state.sliderPercent}%`;
+      if (label) label.textContent = `${Math.round(state.sliderPercent)}% Split`;
+    }
+
+    function bindSliderEvents() {
+      const container = document.getElementById('ba-container');
+      if (!container) return;
+      let active = false;
+      const move = (clientX) => {
+        const rect = container.getBoundingClientRect();
+        updateSlider(((clientX - rect.left) / rect.width) * 100);
+      };
+      container.onmousedown = (e) => { active = true; move(e.clientX); };
+      window.onmousemove = (e) => { if (active) move(e.clientX); };
+      window.onmouseup = () => { active = false; };
+      container.ontouchmove = (e) => { if (e.touches[0]) move(e.touches[0].clientX); };
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // DOWNLOADABLE RESUME / BROCHURE GENERATOR
+    // =========================================================================
+    function downloadResumeBrochure() {
+      const cfg = PORTFOLIO_CONFIG;
+      const content = [
+        `${cfg.name.toUpperCase()} — ${cfg.role.toUpperCase()}`,
+        `${cfg.location}`,
+        `Email: ${cfg.email} | Phone: ${cfg.phone}`,
+        `------------------------------------------------------------`,
+        `SUMMARY`,
+        cfg.heroHeadline,
+        cfg.heroSub,
+        ``,
+        `HIGHLIGHTS`,
+        ...cfg.metrics.map(m => `• ${m.value} — ${m.label}`),
+        ``,
+        `EXPERIENCE`,
+        ...cfg.about.timeline.map(t => `• [${t.period}] ${t.title} (${t.org}): ${t.desc}`),
+        ``,
+        `SKILLS & EXPERTISE`,
+        ...cfg.skills.map(s => `• ${s.category}: ${s.items.join(', ')}`),
+        ``,
+        `SELECTED PROJECTS`,
+        ...cfg.projects.map(p => `• ${p.title} (${p.category}, ${p.year}) — ${p.impact}`),
+        ``,
+        `------------------------------------------------------------`,
+        `PACKAGE INFO: ₹1,500 Personal & Freelancer Portfolio Edition`,
+        `Includes 5 responsive pages, filterable gallery, Before/After`,
+        `modals, downloadable resume/brochure, and <1s load speed.`
+      ].join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${cfg.name.replace(/\s+/g, '_')}_Resume_Brochure.txt`;
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast('Resume & ₹1,500 Brochure downloaded');
+    }
+
+    // =========================================================================
+    // NAVIGATION, THEME & UTILITIES
+    // =========================================================================
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav-links');
+
+      desktopNav.innerHTML = NAV_ITEMS.map(item => `
+        <button onclick="navigateTo('${item.id}')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+            state.route === item.id ? 'bg-terracotta text-white' : 'text-muted hover:text-terracotta'
+          }">
+          ${item.label}
+        </button>
+      `).join('');
+
+      mobileNav.innerHTML = NAV_ITEMS.map(item => `
+        <button onclick="navigateTo('${item.id}')"
+          class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium ${
+            state.route === item.id ? 'bg-terracotta text-white' : 'text-muted'
+          }">
+          ${item.label}
+        </button>
+      `).join('');
+    }
+
+    function navigateTo(route) {
+      state.route = route;
+      document.getElementById('mobile-menu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function setProjectFilter(category) {
+      state.projectFilter = category;
+      renderApp();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      root.classList.toggle('light', state.theme === 'light');
+      root.classList.toggle('dark', state.theme === 'dark');
+      sun.classList.toggle('hidden', state.theme === 'dark');
+      moon.classList.toggle('hidden', state.theme === 'light');
+    }
+
+    function copyText(text) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast(`Copied ${text}`);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-confirmation').classList.remove('hidden');
+      showToast('Inquiry submitted');
+      e.target.reset();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function renderApp() {
+      const cfg = PORTFOLIO_CONFIG;
+      document.getElementById('brand-monogram').textContent = cfg.monogram;
+      document.getElementById('brand-name').textContent = cfg.name;
+      document.getElementById('brand-role').textContent = cfg.role;
+      document.title = `${cfg.name} — ${cfg.role}`;
+
+      renderNavigation();
+
+      const views = {
+        home: renderHome,
+        about: renderAbout,
+        skills: renderSkills,
+        projects: renderProjects,
+        contact: renderContact
+      };
+      document.getElementById('app-content').innerHTML = (views[state.route] || renderHome)(cfg);
+
+      document.getElementById('footer-copy').textContent = `© 2026 ${cfg.name}. All rights reserved.`;
+      document.getElementById('footer-socials').innerHTML = cfg.socials.map(s => `
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer"
+          class="px-3 py-1.5 rounded-lg border border-theme surface-elevated hover:border-terracotta hover:text-terracotta transition-colors">
+          ${s.label} ↗
+        </a>
+      `).join('');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    renderApp();
+    const loadSec = Math.max(0.06, (performance.now() - perfStart) / 1000).toFixed(2);
+    document.getElementById('load-time-metric').textContent = `${loadSec}s`;
+  </script>
+</body>
+</html>
